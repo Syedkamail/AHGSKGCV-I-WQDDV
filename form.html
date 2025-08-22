@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Mirrored from html.vikinglab.agency/solarp/index2.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 28 Jul 2025 09:56:31 GMT -->
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Shaheer Enterprises</title>
+
+     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 100px);
+            padding: 20px;
+            padding-top: 120px;
+            width: 100%;
+            margin: 0 auto;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Form container with green glassmorphism */
+        .form-container {
+            flex: 1;
+            max-width: 600px;
+            background: rgba(16, 185, 129, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 32px 28px;
+            box-shadow: 0 8px 32px 0 rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            height: fit-content;
+            min-width: 300px;
+            width: 90%;
+            margin: 0 auto;
+        }
+
+        /* Package Card Styles */
+        .package-card {
+            background: rgba(16, 185, 129, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 32px 0 rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            margin-top: 16px;
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(-10px);
+        }
+
+        .package-card.visible {
+            opacity: 1;
+            max-height: 400px;
+            transform: translateY(0);
+        }
+
+        .package-card:hover {
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .form-step {
+            display: none;
+        }
+
+        .form-step.active {
+            display: block;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 10px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #1f2937;
+            background: #f9fafb;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #10b981;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .form-input.error:focus {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .load-option-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .option-card {
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(240, 253, 244, 0.6) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .option-card:hover {
+            background: linear-gradient(135deg, rgba(240, 253, 244, 0.7) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border-color: rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(16, 185, 129, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .option-card.selected {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(5, 150, 105, 0.15) 100%);
+            border-color: rgba(16, 185, 129, 0.6);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .option-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 8px;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .option-subtitle {
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 500;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+
+        .package-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1f2937;
+            text-align: center;
+        }
+
+        .package-specs {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        .package-specs li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+            color: #4b5563;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .package-specs li:last-child {
+            border-bottom: none;
+        }
+
+        .package-price {
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 16px;
+            color: #10b981;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            margin-top: 20px;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 16px;
+            display: block;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            transform: translateY(-1px);
+        }
+
+        .final-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .consultation-card {
+            padding: 20px;
+            background: rgba(16, 185, 129, 0.05);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 4px 16px 0 rgba(16, 185, 129, 0.1);
+        }
+
+        .consultation-card:hover {
+            background: rgba(16, 185, 129, 0.12);
+            transform: translateY(-2px);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        .consultation-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                padding: 15px;
+                padding-top: 100px;
+            }
+            
+            .form-container {
+                max-width: 100%;
+                min-width: auto;
+                width: 100%;
+                padding: 24px 20px;
+            }
+            
+            .option-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .load-options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-container {
+                padding-top: 90px;
+            }
+            
+            .form-container {
+                padding: 20px 16px;
+                border-radius: 16px;
+            }
+            
+            .form-title {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .form-input {
+                padding: 10px 14px;
+            }
+        }
+
+        .load-options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                max-height: 300px;
+                transform: translateY(0);
+            }
+        }
+
+        .package-card.visible {
+            animation: slideDown 0.4s ease-out;
+        }
+    </style>
+
+     <!--=====FAB ICON=======-->
+    <link rel="shortcut icon" href="assets/img/logo/Favicon.svg" type="image/x-icon">
+
+    <!--===== CSS LINK =======-->
+    <link rel="stylesheet" href="assets/css/plugins/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/plugins/aos.css">
+    <link rel="stylesheet" href="assets/css/plugins/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/plugins/magnific-popup.css">
+    <link rel="stylesheet" href="assets/css/plugins/slick-slider.css">
+    <link rel="stylesheet" href="assets/css/plugins/nice-select.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+
+</head>
+<body>
+
+<!--===== PRELOADER STARTS =======-->
+<div class="preloader">
+  <div class="loading-container">
+    <div class="loading"></div>
+      <div id="loading-icon" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;">
+        <img src="assets/img/logo/preloader.svg" alt="" style="width: 80px; height: auto; display: block;">
+      </div>
+  </div>
+</div>
+<!--===== PRELOADER ENDS =======-->
+
+<!--===== PROGRESS STARTS=======-->
+<div class="paginacontainer">
+  <div class="progress-wrap">
+    <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+      <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98"/>
+    </svg>
+  </div>
+</div>
+<!--===== PROGRESS ENDS=======-->
+
+<!--=====HEADER START=======-->
+<header class="homepage1-body">
+  <div id="vl-header-sticky" class="vl-header-area vl-transparent-header">
+      <div class="container">
+          <div class="row align-items-center row-bg1">
+              <div class="col-lg-2 col-md-6 col-6">
+                  <div class="vl-logo">
+                      <a href="index2.html"><img src="assets/img/logo/logo1.png" alt=""></a>
+                  </div>
+              </div>
+              <div class="col-lg-8 d-none d-lg-block">
+                  <div class="vl-main-menu text-center">
+                      <nav class="vl-mobile-menu-active">
+                          <ul>
+                              <li><a href="index2.html">Home</a></li>
+                                <li><a href="about.html">About Us</a></li>
+                              <li class="has-dropdown">
+                                <a href="#">Pages <span><i class="fa-solid fa-angle-down d-lg-inline d-none"></i></span></a>
+                                  <ul class="sub-menu">
+                                      <li><a href="projects-single.html">Our Projects</a></li>
+                                      <li><a href="team.html">Our Team</a></li>
+                                      <li><a href="testimonial1.html">Testimonials V1</a></li>
+                                      <li><a href="form.html">Customize System</a></li>
+                                      <li><a href="contact.html">Contact Us</a></li>
+                                      <li><a href="faq.html">FAQ's</a></li>
+                                      <li><a href="404.html">404</a></li>
+                                  </ul>
+                              </li>
+                              <li><a href="#">Services <span><i class="fa-solid fa-angle-down d-lg-inline d-none"></i></span></a>
+                                <ul class="sub-menu">
+                                  <li><a href="service.html">Our Service</a></li>
+                                  <li><a href="service-single.html">Service Details</a></li>
+                                  </li>
+                              </ul>
+                              </li>
+                              <li><a href="#">Products <span><i class="fa-solid fa-angle-down d-lg-inline d-none"></i></span></a>
+                                <ul class="sub-menu">
+                                  <li><a href="#" class="span-arrow">Panels <span><i class="fa-solid fa-angle-right d-lg-block d-none"></i></span></a>
+                                    <ul class="sub-menu menu1">
+                                      <li><a href="canadian.html">Canadian</a></li>
+                                      <li><a href="Jinko.html">Jinko</a></li>
+                                      <li><a href="astro.html">Astro</a></li>
+                                      <li><a href="Ja.html">JA</a></li>
+                                      <li><a href="Longi.html">Longi</a></li>
+                                  </ul>
+                                  </li>
+                                  <li><a href="#" class="span-arrow">Inverters <span><i class="fa-solid fa-angle-right d-lg-block d-none"></i></span></a>
+                                    <ul class="sub-menu menu1">
+                                      <li><a href="blog-right.html">On Grid</a></li>
+                                      <li><a href="blog-single.html">Hybrid</a></li>
+                                  </ul>
+                                  </li>
+                              </ul>
+                              </li>
+                          </ul>
+                      </nav>
+                  </div>
+              </div>
+              <div class="col-lg-2 col-md-6 col-6">
+                <div class="vl-hero-btn d-none d-lg-block text-end">
+                  <div class="hero-btn1">
+                    <a href="contact.html" class="vl-btn1">Contact Us <i class="fa-solid fa-arrow-right"></i></a>
+                  </div>
+                </div>
+                  <div class="vl-header-action-item d-block d-lg-none">
+                      <button type="button" class="vl-offcanvas-toggle">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                      </button>
+                   </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</header>
+ <!--=====HEADER END =======-->
+
+<!--===== MOBILE HEADER STARTS =======-->
+<div class="homepage1-body">
+  <div class="vl-offcanvas">
+    <div class="vl-offcanvas-wrapper">
+        <div class="vl-offcanvas-header d-flex justify-content-between align-items-center mb-90">
+            <div class="vl-offcanvas-logo">
+                <a href="index2.html"><img src="assets/img/logo/logo1.png" alt=""></a>
+            </div>
+            <div class="vl-offcanvas-close">
+               <button class="vl-offcanvas-close-toggle"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+
+        <div class="vl-offcanvas-menu d-lg-none mb-40">
+            <nav></nav>
+        </div>
+
+        <div class="space20"></div>
+        <div class="vl-offcanvas-info">
+            <h3 class="vl-offcanvas-sm-title">Contact Us</h3>
+            <div class="space20"></div>
+            <span><a href="https://wa.me/+923183112817" target="_blank"> <i class="fa-regular fa-envelope"></i> +92 318 3112817</a></span>
+            <span><a href="mailto:admin@shaheerentp.com?subject=Inquiry%20from%20Website" target="_blank"> <i class="fa-solid fa-phone"></i> admin@shaheerentp.com</a></span>
+            <span><a href="https://www.google.com/maps?q=303-K2,+Wapda+Town,+Lahore,+Pakistan" target="_blank"> <i class="fa-solid fa-location-dot"></i> 303-K2, Wapda Town, Lahore, Pakistan</a></span>
+        </div>
+        <div class="space20"></div>
+        <div class="vl-offcanvas-social">
+            <h3 class="vl-offcanvas-sm-title">Follow Us</h3>
+            <div class="space20"></div>
+            <a href="https://www.facebook.com/shaheerentp/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.google.com" target="_blank"><i class="fab fa-google"></i></a>
+            <a href="https://af.linkedin.com/company/shaheerentp" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.instagram.com/shaheerentp/?hl=en" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+</div>
+<div class="vl-offcanvas-overlay"></div>
+</div>
+<!--===== MOBILE HEADER STARTS =======-->
+
+<!--===== HERO AREA STARTS =======-->
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="hero-heading-area">
+          <div class="space18"></div>
+          <div class="btn-area1">
+            <a href="index2.html">Home <i class="fa-solid fa-angle-right"></i> <span>Error Page</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!--===== HERO AREA ENDS =======-->
+
+<!--===== FORM AREA STARTS =======-->
+<div class="main-container">
+        <!-- Form Container -->
+        <div class="form-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 20%"></div>
+            </div>
+
+            <h1 class="form-title" id="formTitle">Get Started</h1>
+
+            <!-- Step 1: Customer Details -->
+            <div class="form-step active" id="step1">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="customerName" placeholder="Enter your full name" required>
+                    <div class="error-message" id="nameError">Please enter only alphabets and spaces</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" id="customerPhone" placeholder="Enter your phone number (e.g., 03001234567)" required>
+                    <div class="error-message" id="phoneError">Please enter only numbers (10-11 digits)</div>
+                </div>
+                <button class="btn-primary" onclick="nextStep()">Proceed to Customize System</button>
+            </div>
+
+            <!-- Step 2: Site Type -->
+            <div class="form-step" id="step2">
+                <div class="form-group">
+                    <label class="form-label">Select Site Type</label>
+                    <div class="option-grid">
+                        <div class="option-card" onclick="selectOption('siteType', 'residential', this)">
+                            <div class="option-title">Residential</div>
+                            <div class="option-subtitle">Home installations</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption('siteType', 'commercial', this)">
+                            <div class="option-title">Commercial</div>
+                            <div class="option-subtitle">Business facilities</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption('siteType', 'agricultural', this)">
+                            <div class="option-title">Agricultural</div>
+                            <div class="option-subtitle">Farm installations</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption('siteType', 'industrial', this)">
+                            <div class="option-title">Industrial</div>
+                            <div class="option-subtitle">Manufacturing plants</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="nextStep()" id="nextBtn2" disabled>Continue</button>
+            </div>
+
+            <!-- Step 3: System Type -->
+            <div class="form-step" id="step3">
+                <div class="form-group">
+                    <label class="form-label">Select System Type</label>
+                    <div class="option-grid">
+                        <div class="option-card" onclick="selectOption('systemType', 'ongrid', this)">
+                            <div class="option-title">On Grid</div>
+                            <div class="option-subtitle">Connected to utility grid</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption('systemType', 'hybrid', this)">
+                            <div class="option-title">Hybrid</div>
+                            <div class="option-subtitle">Grid + Battery backup</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="nextStep()" id="nextBtn3" disabled>Continue</button>
+            </div>
+
+            <!-- Step 4: Load Options with Packages -->
+            <div class="form-step" id="step4">
+                <div class="form-group">
+                    <label class="form-label">Choose Load Capacity</label>
+                    <div class="load-options-grid">
+                        <div class="load-option-container">
+                            <div class="option-card" onclick="selectLoad('5kw', this)">
+                                <div class="option-title">5kW</div>
+                                <div class="option-subtitle">Small homes</div>
+                            </div>
+                            <div class="package-card" id="package-5kw">
+                                <div class="package-title">5kW Recommended Package</div>
+                                <ul class="package-specs">
+                                    <li>Load: <span>5kW</span></li>
+                                    <li>Panels: <span>Longi 540W (10 panels)</span></li>
+                                    <li>Inverter: <span>Solis 5kW</span></li>
+                                </ul>
+                                <div class="package-price">PKR 850,000</div>
+                                <button class="btn-secondary" onclick="proceedWithPackage('5kw')">Proceed with This Package</button>
+                            </div>
+                        </div>
+
+                        <div class="load-option-container">
+                            <div class="option-card" onclick="selectLoad('7kw', this)">
+                                <div class="option-title">7kW</div>
+                                <div class="option-subtitle">Medium homes</div>
+                            </div>
+                            <div class="package-card" id="package-7kw">
+                                <div class="package-title">7kW Recommended Package</div>
+                                <ul class="package-specs">
+                                    <li>Load: <span>7kW</span></li>
+                                    <li>Panels: <span>Longi 540W (14 panels)</span></li>
+                                    <li>Inverter: <span>Solis 7kW</span></li>
+                                </ul>
+                                <div class="package-price">PKR 1,200,000</div>
+                                <button class="btn-secondary" onclick="proceedWithPackage('7kw')">Proceed with This Package</button>
+                            </div>
+                        </div>
+
+                        <div class="load-option-container">
+                            <div class="option-card" onclick="selectLoad('10kw', this)">
+                                <div class="option-title">10kW</div>
+                                <div class="option-subtitle">Large homes</div>
+                            </div>
+                            <div class="package-card" id="package-10kw">
+                                <div class="package-title">10kW Recommended Package</div>
+                                <ul class="package-specs">
+                                    <li>Load: <span>10kW</span></li>
+                                    <li>Panels: <span>Longi 540W (20 panels)</span></li>
+                                    <li>Inverter: <span>Solis 10kW</span></li>
+                                </ul>
+                                <div class="package-price">PKR 1,700,000</div>
+                                <button class="btn-secondary" onclick="proceedWithPackage('10kw')">Proceed with This Package</button>
+                            </div>
+                        </div>
+
+                        <div class="load-option-container">
+                            <div class="option-card" onclick="selectLoad('15kw', this)">
+                                <div class="option-title">15kW</div>
+                                <div class="option-subtitle">Commercial</div>
+                            </div>
+                            <div class="package-card" id="package-15kw">
+                                <div class="package-title">15kW Recommended Package</div>
+                                <ul class="package-specs">
+                                    <li>Load: <span>15kW</span></li>
+                                    <li>Panels: <span>Longi 540W (30 panels)</span></li>
+                                    <li>Inverter: <span>Solis 15kW</span></li>
+                                </ul>
+                                <div class="package-price">PKR 2,500,000</div>
+                                <button class="btn-secondary" onclick="proceedWithPackage('15kw')">Proceed with This Package</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="nextStep()" id="nextBtn4" disabled>Continue with Custom Configuration</button>
+            </div>
+
+            <!-- Step 5: Roof Area -->
+            <div class="form-step" id="step5">
+                <div class="form-group">
+                    <label class="form-label">Select Roof Area Type</label>
+                    <div class="option-grid">
+                        <div class="option-card" onclick="selectOption('roofArea', 'mumty', this)">
+                            <div class="option-title">Mumty</div>
+                            <div class="option-subtitle">Standard roof</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption('roofArea', 'mumty-tank', this)">
+                            <div class="option-title">Mumty + Tank</div>
+                            <div class="option-subtitle">Roof with water tank</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption('roofArea', 'mumty-sep-tank', this)">
+                            <div class="option-title">Mumty Sep Tank Sep</div>
+                            <div class="option-subtitle">Separate structures</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption('roofArea', 'only-tank', this)">
+                            <div class="option-title">Only Tank</div>
+                            <div class="option-subtitle">Tank installation</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="showFinalOptions()" id="nextBtn5" disabled>Submit Configuration</button>
+            </div>
+
+            <!-- Final Step: Consultation Options -->
+            <div class="form-step" id="finalStep">
+                <div class="form-group">
+                    <label class="form-label">Choose Your Next Step</label>
+                    <div class="final-options">
+                        <div class="consultation-card" onclick="selectConsultation('video')">
+                            <div class="consultation-icon">📹</div>
+                            <div class="option-title">Video Consultation</div>
+                            <div class="option-subtitle">Schedule online meeting with our expert</div>
+                        </div>
+                        <div class="consultation-card" onclick="selectConsultation('office')">
+                            <div class="consultation-icon">🏢</div>
+                            <div class="option-title">Office Meeting</div>
+                            <div class="option-subtitle">Visit our office for detailed discussion</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!--===== FORM AREA ENDS =======-->
+
+<!--===== FOOTER AREA STARTS =======-->
+<div class="vl-footer1-section-area sp8">
+  <img src="assets/img/elements/elements1.png" alt="" class="elements1">
+  <img src="assets/img/elements/elements2.png" alt="" class="elements2">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 col-md-6">
+        <div class="footer-logo1">
+          <img src="assets/img/logo/logo1.png" alt="">
+          <div class="space16"></div>
+          <p>We're dedicated to helping you harness the power of the sun to create a sustainable future. Whether you're looking to reduce energy costs.</p>
+          <div class="space24"></div>
+          <ul>
+              <li><a href="https://www.facebook.com/shaheerentp/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
+              <li><a href="https://af.linkedin.com/company/shaheerentp" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a></li>
+              <li><a href="https://www.instagram.com/shaheerentp/?hl=en" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+              <li><a href="https://www.google.com" class="m-0" target="_blank"><i class="fa-brands fa-google"></i></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="vl-footer-widget contact">
+          <div class="space30 d-lg-none d-block"></div>
+          <h3>Contact Us</h3>
+          <div class="space6"></div>
+          <ul>
+            <li><a href="https://www.google.com/maps?q=303-K2,+Wapda+Town,+Lahore,+Pakistan" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 14C11.2089 14 10.4355 13.7654 9.77772 13.3259C9.11992 12.8864 8.60723 12.2616 8.30448 11.5307C8.00173 10.7998 7.92252 9.99556 8.07686 9.21964C8.2312 8.44372 8.61216 7.73098 9.17157 7.17157C9.73098 6.61216 10.4437 6.2312 11.2196 6.07686C11.9956 5.92252 12.7998 6.00173 13.5307 6.30448C14.2616 6.60723 14.8864 7.11992 15.3259 7.77772C15.7654 8.43552 16 9.20888 16 10C15.9987 11.0605 15.5769 12.0772 14.827 12.827C14.0772 13.5769 13.0605 13.9987 12 14ZM12 7.6C11.5253 7.6 11.0613 7.74076 10.6666 8.00447C10.272 8.26819 9.96434 8.64302 9.78269 9.08156C9.60104 9.5201 9.55351 10.0027 9.64612 10.4682C9.73872 10.9338 9.9673 12.2613 10.3029 11.6971C10.6386 12.0327 11.0662 12.2613 11.5318 12.3539C11.9973 12.4465 12.4799 12.399 12.9184 12.2173C13.357 12.0357 13.7318 11.728 13.9955 11.3334C14.2592 10.9387 14.4 10.4747 14.4 10C14.3994 9.36368 14.1463 8.7536 13.6964 8.30365C13.2464 7.8537 12.6363 7.60064 12 7.6Z" fill="#676B74"/>
+                  <path d="M12 23L5.86473 15.5382C5.77948 15.4262 5.69511 15.3135 5.61164 15.2C4.56416 13.776 3.99805 12.0373 4.00001 10.25C4.00001 8.06196 4.84286 5.96354 6.34315 4.41637C7.84344 2.86919 9.87827 2 12 2C14.1217 2 16.1566 2.86919 17.6569 4.41637C19.1571 5.96354 20 8.06196 20 10.25C20.0017 12.0365 19.4359 13.7743 18.3891 15.1978L18.3884 15.2C18.3884 15.2 18.1702 15.4955 18.1375 15.5353L12 23ZM6.77309 14.2963C6.77309 14.2963 6.94255 14.5272 6.98109 14.5767L12 20.681L17.0255 14.5685C17.0575 14.5272 17.2276 14.2948 17.2284 14.294C18.0845 13.1309 18.5472 11.7103 18.5455 10.25C18.5455 8.45979 17.8558 6.7429 16.6283 5.47703C15.4008 4.21116 13.736 3.5 12 3.5C10.264 3.5 8.59918 4.21116 7.37167 5.47703C6.14416 6.7429 5.45455 8.45979 5.45455 10.25C5.45276 11.7112 5.91596 13.1327 6.77309 14.2963Z" fill="#676B74"/>
+              </svg> 303-K2, Wapda Town, Lahore, Pakistan</a></li>
+            <li><a href="https://wa.me/+923183112817" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M19.95 21C17.8667 21 15.8083 20.546 13.775 19.638C11.7417 18.73 9.89167 17.4423 8.225 15.775C6.55833 14.1077 5.271 12.2577 4.363 10.225C3.455 8.19233 3.00067 6.134 3 4.05C3 3.75 3.1 3.5 3.3 3.3C3.5 3.1 3.75 3 4.05 3H8.1C8.33333 3 8.54167 3.07933 8.725 3.238C8.90833 3.39667 9.01667 3.584 9.05 3.8L9.7 7.3C9.73333 7.56667 9.725 7.79167 9.675 7.975C9.625 8.15833 9.53333 8.31667 9.4 8.45L6.975 10.9C7.30833 11.5167 7.704 12.1123 8.162 12.687C8.62 13.2617 9.12433 13.816 9.675 14.35C10.1917 14.8667 10.7333 15.346 11.3 15.788C11.8667 16.23 12.4667 16.634 13.1 17L15.45 14.65C15.6 14.5 15.796 14.3877 16.038 14.313C16.28 14.2383 16.5173 14.2173 16.75 14.25L20.2 14.95C20.4333 15.0167 20.625 15.1377 20.775 15.313C20.925 15.4883 21 15.684 21 15.9V19.95C21 20.25 20.9 20.5 20.7 20.7C20.5 20.9 20.25 21 19.95 21Z" fill="#676B74"/>
+              </svg> +92 318 3112817</a></li>
+            <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=admin@shaheerentp.com&su=Inquiry%20from%20Website" target="_blank">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M21.5 5H3.5C3.10218 5 2.72064 5.15804 2.43934 5.43934C2.15804 5.72064 2 6.10218 2 6.5V18.5C2 18.8978 2.15804 19.2794 2.43934 19.5607C2.72064 19.842 3.10218 20 3.5 20H21.5C21.8978 20 22.2794 19.842 22.5607 19.5607C22.842 19.2794 23 18.8978 23 18.5V6.5C23 6.10218 22.842 5.72064 22.5607 5.43934C22.2794 5.15804 21.8978 5 21.5 5ZM19.85 6.5L12.5 11.585L5.15 6.5H19.85ZM3.5 18.5V7.1825L12.0725 13.115C12.198 13.2021 12.3472 13.2488 12.5 13.2488C12.6528 13.2488 12.802 13.2021 12.9275 13.115L21.5 7.1825V18.5H3.5Z" fill="#676B74"/>
+              </svg> admin@shaheerentp.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-6">
+        <div class="space30 d-md-none d-block"></div>
+        <div class="vl-footer-widget first-padding">
+          <h3>Quick Links</h3>
+          <div class="space6"></div>
+          <ul>
+            <li><a href="index2.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="project.html">Why Choose Us</a></li>
+             <li><a href="blog.html">Products</a></li>
+          </ul>
+        </div>
+      </div> 
+
+      <div class="col-lg-3 col-md-6">
+        <div class="space30 d-md-none d-block"></div>
+        <div class="vl-footer-widget first-padding">
+          <h3>Support</h3>
+          <div class="space4"></div>
+          <ul>
+            <li><a href="form.html">Customize System</a></li>
+            <li><a href="about.html">Installation Process</a></li>
+            <li><a href="service.html">Maintenance Plans</a></li>
+            <li><a href="project.html">Contact Us</a></li>
+             <li><a href="blog.html">Solar FAQ</a></li>
+          </ul>
+        </div>
+      </div> 
+    </div>
+    <div class="space60"></div>
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="vl-copyright-area">
+          <p>©Copyright 2025 <span>Shaheer Enterprises</span> . All rights reserved</p>
+          <ul>
+            <li><a href="#">Terms & Conditions <span> | </span></a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--===== FOOTER AREA ENDS =======-->
+
+<!--===== JS SCRIPT LINK =======-->
+<script src="assets/js/plugins/jquery-3-7-1.min.js"></script>
+<script src="assets/js/plugins/bootstrap.min.js"></script>
+<script src="assets/js/plugins/fontawesome.js"></script>
+<script src="assets/js/plugins/aos.js"></script>
+<script src="assets/js/plugins/counter.js"></script>
+<script src="assets/js/plugins/magnific-popup.js"></script>
+<script src="assets/js/plugins/nice-select.js"></script>
+<script src="assets/js/plugins/waypoints.js"></script>
+<script src="assets/js/plugins/slick-slider.js"></script>
+<script src="assets/js/plugins/circle-pregressbar.js"></script>
+<script src="assets/js/main.js"></script>
+
+<script>
+/** ====== CONFIG ====== **/
+const API = 'https://script.google.com/macros/s/AKfycbzk_kMtPTE7dV8jEROt_35vv2Z4fHf9PRJVIgTgvKne5_F6W2b59yCcIEGi76l0rDcy/exec'; // <-- paste your web app URL here
+
+/** ====== STATE ====== **/
+let currentStep = 1;
+let formData = {};
+// Fallback prices if a package row has no price (keeps your existing look)
+const fallbackPrices = { '5kw': 850000, '7kw': 1200000, '10kw': 1700000, '15kw': 2500000 };
+
+/** ====== CORE NAV ====== **/
+function nextStep() {
+  if (!validateCurrentStep()) return;
+  currentStep++;
+  updateFormDisplay();
+  updateProgress();
+}
+
+function validateCurrentStep() {
+  switch (currentStep) {
+    case 1: {
+      const name = document.getElementById('customerName').value;
+      const phone = document.getElementById('customerPhone').value;
+      let isValid = true;
+
+      const nameRegex = /^[a-zA-Z\s]+$/;
+      const nameInput = document.getElementById('customerName');
+      const nameError = document.getElementById('nameError');
+      if (!name || !nameRegex.test(name)) {
+        nameInput.classList.add('error'); nameError.classList.add('show'); isValid = false;
+      } else {
+        nameInput.classList.remove('error'); nameError.classList.remove('show');
+      }
+
+      const phoneRegex = /^[0-9]{10,11}$/;
+      const phoneInput = document.getElementById('customerPhone');
+      const phoneError = document.getElementById('phoneError');
+      if (!phone || !phoneRegex.test(phone)) {
+        phoneInput.classList.add('error'); phoneError.classList.add('show'); isValid = false;
+      } else {
+        phoneInput.classList.remove('error'); phoneError.classList.remove('show');
+      }
+
+      if (isValid) { formData.name = name; formData.phone = phone; }
+      return isValid;
+    }
+    default:
+      return true;
+  }
+}
+
+function updateFormDisplay() {
+  document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+  const cur = document.getElementById(`step${currentStep}`);
+  if (cur) cur.classList.add('active');
+
+  const titles = { 1:'Get Started', 2:'Site Type', 3:'System Type', 4:'Load Capacity', 5:'Roof Area' };
+  document.getElementById('formTitle').textContent = titles[currentStep] || 'Configuration';
+}
+
+function updateProgress() {
+  const progress = (currentStep / 5) * 100;
+  document.getElementById('progressFill').style.width = progress + '%';
+}
+
+/** ====== SELECTION HELPERS ====== **/
+function selectOption(type, value, element) {
+  element.parentNode.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+  element.classList.add('selected');
+  formData[type] = value;
+  const nextBtn = document.getElementById(`nextBtn${currentStep}`);
+  if (nextBtn) nextBtn.disabled = false;
+}
+
+/** ====== GOOGLE SHEETS: PACKAGES ====== **/
+async function fetchPreferredPackages({ system_type, load_capacity, site_type }) {
+  const qs = new URLSearchParams({ system_type, load_capacity, site_type });
+  const res = await fetch(`${API}?${qs}`);
+  if (!res.ok) return [];
+  const data = await res.json().catch(() => ({}));
+  return data.packages || [];
+}
+
+function showStaticCard(loadKey) {
+  const card = document.getElementById(`package-${loadKey}`);
+  if (!card) return;
+
+  // Force it visible even if CSS classes get out of sync
+  card.classList.add('visible');
+  card.style.opacity = '1';
+  card.style.maxHeight = '400px';
+  card.style.transform = 'translateY(0)';
+
+  // Ensure the static button works (bind programmatically)
+  const btn = card.querySelector('.btn-secondary');
+  if (btn && !btn.__boundProceed) {
+    btn.addEventListener('click', () => proceedWithPackage(loadKey, {}));
+    btn.__boundProceed = true; // avoid double binding
+  }
+}
+
+
+
+async function selectLoad(value, element) {
+  // Hide all cards, clear selection
+  document.querySelectorAll('.package-card').forEach(c => {
+    c.classList.remove('visible');
+    c.style.removeProperty('opacity');
+    c.style.removeProperty('max-height');
+    c.style.removeProperty('transform');
+  });
+  document.querySelectorAll('.load-option-container .option-card').forEach(c => c.classList.remove('selected'));
+
+  // Select this load
+  element.classList.add('selected');
+  formData.loadCapacity = value;
+
+  // Try to fetch preferred package
+  let packages = [];
+  try {
+    const system_type = formData.systemType || '';
+    const site_type = formData.siteType || '';
+    packages = await fetchPreferredPackages({ system_type, load_capacity: value, site_type });
+  } catch (_) {
+    packages = [];
+  }
+
+  const card = document.getElementById(`package-${value}`);
+
+  if (packages && packages.length && card) {
+    // We have a sheet row → hydrate dynamic content
+    hydratePackageCard(value, packages[0]);
+    requestAnimationFrame(() => card.classList.add('visible'));
+  } else {
+    // No sheet data → show your static card and make the static button work
+    showStaticCard(value);
+  }
+
+  // Enable “continue”
+  const nextBtn = document.getElementById('nextBtn4');
+  if (nextBtn) nextBtn.disabled = false;
+}
+
+
+/** ====== SKIP TO CONSULTATION WHEN PACKAGE CHOSEN ====== **/
+function showFinalOptions() {
+  document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('finalStep').classList.add('active');
+  document.getElementById('formTitle').textContent = 'Almost Done!';
+  updateProgress();
+}
+
+function proceedWithPackage(loadCapacity, pkgMeta = {}) {
+  formData.loadCapacity = loadCapacity;
+  formData.selectedPackage = true; // flag
+  formData.package_id = pkgMeta.package_id || '';
+  formData.package_title = pkgMeta.package_title || '';
+  formData.packagePrice = pkgMeta.price || fallbackPrices[loadCapacity] || '';
+  showFinalOptions();
+}
+
+/** ====== FINAL SUBMIT TO SHEETS ====== **/
+async function selectConsultation(type) {
+  formData.consultationType = type;
+
+  // Build payload for Sheets (custom path vs preferred package path)
+  const payload = {
+    name: formData.name || '',
+    phone: formData.phone || '',
+    site_type: formData.siteType || '',
+    system_type: formData.systemType || '',
+    load_capacity: formData.loadCapacity || '',
+    roof_area: formData.roofArea || '',
+    consultation_type: formData.consultationType || ''
+  };
+
+  if (formData.selectedPackage) {
+    payload.package_id = formData.package_id || '';
+    payload.package_title = formData.package_title || '';
+    payload.price = formData.packagePrice || '';
+  }
+
+  try {
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data && data.ok) {
+      alert(`Thanks! We’ll contact you to schedule your ${type === 'video' ? 'video consultation' : 'office meeting'}.`);
+      window.location.reload();
+    } else {
+      alert('Submission received, but we could not confirm saving to Google Sheets. We’ll follow up.');
+    }
+  } catch (e) {
+    console.error(e);
+    alert('Network issue submitting the form. Please try again.');
+  }
+}
+
+/** ====== INIT + LIVE VALIDATION (unchanged) ====== **/
+updateProgress();
+document.addEventListener('DOMContentLoaded', function () {
+  const nameInput = document.getElementById('customerName');
+  const phoneInput = document.getElementById('customerPhone');
+
+  nameInput.addEventListener('input', function () {
+    const nameRegex = /^[a-zA-Z\s]*$/;
+    const nameError = document.getElementById('nameError');
+    if (this.value && !nameRegex.test(this.value)) {
+      this.classList.add('error'); nameError.classList.add('show');
+    } else {
+      this.classList.remove('error'); nameError.classList.remove('show');
+    }
+  });
+
+  phoneInput.addEventListener('input', function () {
+    const phoneError = document.getElementById('phoneError');
+    this.value = this.value.replace(/[^0-9]/g, '');
+    if (this.value && (this.value.length < 10 || this.value.length > 11)) {
+      this.classList.add('error'); phoneError.classList.add('show');
+    } else {
+      this.classList.remove('error'); phoneError.classList.remove('show');
+    }
+  });
+
+  nameInput.addEventListener('paste', function () {
+    setTimeout(() => {
+      const nameRegex = /^[a-zA-Z\s]*$/;
+      if (!nameRegex.test(this.value)) {
+        this.value = this.value.replace(/[^a-zA-Z\s]/g, '');
+        this.classList.add('error');
+        document.getElementById('nameError').classList.add('show');
+      }
+    }, 10);
+  });
+
+  phoneInput.addEventListener('paste', function () {
+    setTimeout(() => { this.value = this.value.replace(/[^0-9]/g, ''); }, 10);
+  });
+});
+</script>
+
+
+</body>
+
+<!-- Mirrored from html.vikinglab.agency/solarp/index2.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 28 Jul 2025 09:57:41 GMT -->
+</html>
